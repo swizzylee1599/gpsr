@@ -46,6 +46,6 @@ export const TEAM: Member[] = [
   { slug: 'vichet-chea', fund: 'daa5680c-784f-4216-8d21-607f6c12fade', name: 'Vichet Chea', role: 'YDC staff', khmer: true },
   { slug: 'ben-wright', name: 'Ben Wright', role: 'Accounting' },
   { slug: 'christian-mang', fund: '728e91da-8199-4d26-a7db-ae74ef109ff8', name: 'Christian Mang', role: '', khmer: true },
-  { slug: 'sofia', name: 'Sofia', role: '' },
+  { slug: 'sofia', name: 'Sofiia', role: '' },
 ];
 export const photo = (m: Member) => `/images/team/${m.slug}.webp`;
