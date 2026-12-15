@@ -573,6 +573,14 @@ body.sr {
   transition: transform .42s cubic-bezier(.22,.61,.36,1), background .3s ease, border-color .3s ease;
 }
 .sr nav.sr-nav.is-hidden { transform: translateY(-100%); }
+/* Past the top of the page the bar has a dark backing (no blur: cheaper
+   to scroll on phones), so it never sits on top of text. */
+.sr nav.sr-nav.is-scrolled:not(.is-mobile-open) { background: var(--sr-ink); border-bottom-color: #1c1c1c; }
+/* A page's own sticky bar (Bring a team) moves down under the site bar
+   while that is showing, instead of hiding behind it. */
+.sr .sr-jump { transition: top .42s cubic-bezier(.22,.61,.36,1); }
+html.sr:has(nav.sr-nav.is-scrolled:not(.is-hidden)) .sr-jump { top: var(--sr-nav-h, 0px); }
+html.sr-menu-open { overflow: hidden; }
 /* The bar stays clear when the menu opens; only the menu card shows. */
 .sr .navgroup { position: relative; }
 .sr .navgroup > button { background: none; border: 0; cursor: pointer; color: #fff; font-size: 15px; letter-spacing: .04em; padding: 10px 0; font-family: inherit; }
@@ -590,8 +598,8 @@ body.sr {
 .sr .navsearch { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; border: 1px solid #2a2a2a; background: rgba(20,20,20,.6); color: #fff; cursor: pointer; padding: 0; transition: border-color .2s ease, background .2s ease; }
 .sr .navsearch:hover { border-color: #fff; background: #1a1a1a; }
 /* EN · ខ្មែរ: small and quiet; the language in use is white. */
-.sr .langsw { display: flex; align-items: center; gap: 5px; font-size: 12px; letter-spacing: .1em; color: #555; }
-.sr .langsw button { background: none; border: 0; padding: 8px 2px; margin: 0; font: inherit; letter-spacing: inherit; color: var(--gp-grey); cursor: pointer; transition: color .2s ease; }
+.sr .langsw { display: flex; align-items: center; gap: 0; font-size: 12px; letter-spacing: .1em; color: #555; }
+.sr .langsw button { background: none; border: 0; padding: 0 5px; min-height: 44px; min-width: 32px; margin: 0; font: inherit; letter-spacing: inherit; color: var(--gp-grey); cursor: pointer; transition: color .2s ease; }
 .sr .langsw button[lang="km"] { font-family: 'Koulen', sans-serif; letter-spacing: 0; font-size: 13px; line-height: 1; }
 .sr .langsw button:hover, .sr .langsw button[aria-pressed="true"] { color: #fff; }
 /* Khmer (Google translation): hide Google's bar, tooltips and highlights,
@@ -1994,3 +2002,30 @@ html.sr-km .disp { letter-spacing: 0; line-height: 1.45; }
 .sr .foot-logos { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
 .sr .foot-logos img { display: block; height: 30px; width: auto; opacity: .7; transition: opacity .2s ease; }
 .sr .foot-logos img:hover { opacity: 1; }
+
+/* Phone fixes from the mobile test run (Dec 2026). */
+@media (max-width: 760px) {
+  /* Bring a team: the sticky section bar lost its padding to .wrap and was
+     17px tall; links get a thumb-sized height. */
+  .sr .wrap.sr-jump-row { padding-top: 6px; padding-bottom: 6px; }
+  .sr .sr-jump-row a { padding: 10px 0; }
+  /* Footer: link groups two across, so the footer is about half as long;
+     each link is a comfortable tap. */
+  .sr .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 34px 18px !important; }
+  .sr .foot-grid > div:first-child { grid-column: 1 / -1; }
+  .sr footer a { padding: 8px 0; }
+  .sr footer .wrap > div > div[style*="flex-direction:column"] { gap: 2px !important; }
+  /* Small links and toggles: at least about 40px to tap. */
+  .sr .start-link, .sr .si-link, .sr .nl-foot-link { display: inline-block; padding: 10px 0; }
+  .sr .roles-toggle { min-height: 44px; }
+  /* Labels that were 9.5px. */
+  .sr .supporter-body .eyebrow { font-size: 11px; letter-spacing: .1em; }
+}
+/* Very narrow phones (320px): big words that ran past their boxes. */
+@media (max-width: 360px) {
+  .sr .start-key { font-size: 20px; }
+  .sr .dbs-card-title { font-size: 21px; }
+  .sr .values-h3 { font-size: 18px; overflow-wrap: anywhere; }
+  .sr .aw-name { font-size: 56px; }
+  .sr .give-staff-hero h1, .sr h1.disp { overflow-wrap: anywhere; }
+}

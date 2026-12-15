@@ -99,9 +99,9 @@ const ROAD: Stop[] = [
               <p class="body" style="margin:12px 0 0;max-width:58ch;font-size:16px;">{stop.body}</p>
               {stop.state === 'now' && <p class="road-badge">We are here</p>}
               {stop.state === 'next' && <p class="road-badge road-badge--next">Planning &amp; preparation</p>}
-              {stop.photos && (
+              {stop.photos?.some((ph) => ph.src) && (
                 <div class={`road-photos road-photos--${stop.photos.length}`}>
-                  {stop.photos.map((ph) => (
+                  {stop.photos.filter((ph) => ph.src).map((ph) => (
                     <figure class="road-photo">
                       {ph.src ? <img src={ph.src} srcset={srcset(ph.src)} sizes="(max-width: 760px) 100vw, 50vw" alt={ph.alt ?? ''} loading="lazy" decoding="async" /> : <PhotoSlot label={ph.label ?? ''} radius={0} />}
                     </figure>
