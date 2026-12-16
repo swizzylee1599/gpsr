@@ -1,0 +1,96 @@
+---
+// What we do: One nation, one generation, and the four departments
+// (serve, educate, develop, train) with the ministries in each.
+// The departments and ministries are in src/lib/sr-ministries.ts.
+import SrLayout from '../layouts/SrLayout.astro';
+import Footer from '../components/sr/Footer.astro';
+import { DEPTS } from '../lib/sr-ministries';
+import { ROUTE_PATH } from '../lib/sr-routes';
+import { srcset } from '../lib/sr-img';
+
+const STATS: [string, string][] = [
+  ['82%', 'of Cambodia is Buddhist'],
+  ['2%', 'is Christian'],
+  ['10 in 10', 'Our prayer: 10% Christian within ten years'],
+];
+---
+<SrLayout title="What We Do | YWAM Siem Reap" spacer={false}
+  description="One nation, one generation. YWAM Siem Reap serves the community, educates youth, develops leaders and trains professionals: our ministries in Siem Reap, Cambodia.">
+  <header class="wwd-hero">
+    <img class="wwd-hero-bg" src="/images/gonpreah-community.webp" srcset={srcset('/images/gonpreah-community.webp')} sizes="100vw" alt="The YWAM community worshipping together, hands raised" loading="eager" decoding="async" fetchpriority="high" />
+    <div class="wwd-hero-scrim" aria-hidden="true"></div>
+    <div class="wrap wwd-hero-copy">
+      <p class="eyebrow">What we do</p>
+      <h1 class="disp wwd-title"><span>One nation.</span> <span class="wwd-title-2">One generation.</span></h1>
+      <p class="km wwd-km">មួយជាតិ · មួយជំនាន់</p>
+      <p class="body wwd-lead">We are committed to seeing Cambodia transformed in one generation through the power of the gospel. So we serve the community, educate youth, develop leaders and train professionals.</p>
+    </div>
+  </header>
+
+  <section class="sec wwd-why">
+    <div class="wrap">
+      <div class="wwd-why-grid">
+        <div class="reveal">
+          <p class="eyebrow">Why one generation</p>
+          <h2 class="disp wwd-h2">A nation changed within a single generation.</h2>
+          <p class="body" style="margin-top:18px;max-width:52ch;">Through these ministries we seek to transform Cambodia by empowering the next generation of Christian leaders and serving the community holistically: spiritually, educationally and socially.</p>
+        </div>
+        <dl class="wwd-stats stag">
+          {STATS.map(([n, l]) => <div><dt class="disp">{n}</dt><dd>{l}</dd></div>)}
+        </dl>
+      </div>
+      <nav class="wwd-index stag" aria-label="Our four departments">
+        {DEPTS.map((d) => (
+          <a href={`#${d.id}`}><span class="wwd-index-n">{d.n}</span><span class="disp wwd-index-t">{d.title}</span><span class="wwd-index-arrow" aria-hidden="true">↓</span></a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  {DEPTS.map((d, i) => (
+    <section class:list={['sec wwd-dept', { 'wwd-dept--flip': i % 2 === 1 }]} id={d.id}>
+      <div class="wrap wwd-dept-grid">
+        <div class="wwd-dept-copy">
+          <div class="reveal">
+            <p class="disp wwd-n">{d.n}</p>
+            <h2 class="disp wwd-dept-title">{d.title}</h2>
+            <p class="body wwd-dept-body">{d.body}</p>
+          </div>
+          <ul class="wwd-list stag">
+            {d.ministries.map((m) => (
+              <li>
+                {m.href
+                  ? <a class="wwd-min wwd-min--link" href={m.href}><b>{m.name}</b><span>{m.note}</span><i aria-hidden="true">→</i></a>
+                  : <div class="wwd-min"><b>{m.name}</b><span>{m.note}</span></div>}
+              </li>
+            ))}
+          </ul>
+          {d.chips?.map((c) => (
+            <div class="wwd-chips reveal">
+              <p class="eyebrow wwd-chips-label">{c.label}</p>
+              <ul>{c.items.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <div class="wwd-photos reveal">
+          {d.photos.map(([src, alt, pos]) => (
+            <figure><img src={src} srcset={srcset(src)} sizes="(max-width: 760px) 100vw, 45vw" alt={alt} loading="lazy" decoding="async" style={pos ? `object-position:${pos}` : undefined} /></figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="sec" style="padding-top:0;">
+    <div class="wrap reveal card wwd-cta">
+      <h2 class="disp" style="margin:0;font-size:clamp(26px,3vw,40px);font-weight:500;max-width:24ch;">Be part of one nation, one generation.</h2>
+      <p class="body" style="margin:18px 0 0;max-width:52ch;">Serve with us for a few weeks or a few years, bring a team, or stand with the work from home.</p>
+      <div style="display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;">
+        <a class="btn btn--solid" href={ROUTE_PATH.staff}>Join staff or volunteer</a>
+        <a class="btn" href={ROUTE_PATH.visit}>Bring a team</a>
+        <a class="btn" href={ROUTE_PATH.give}>Give</a>
+      </div>
+    </div>
+  </section>
+  <Footer />
+</SrLayout>

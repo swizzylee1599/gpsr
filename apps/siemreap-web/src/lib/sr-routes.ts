@@ -10,6 +10,7 @@ export const GIVE_URL = 'https://subsplash.com/u/-DTDBSM/give?campus_id=1c7f555d
 export const ROUTE_PATH: Record<string, string> = {
   home: '/',
   about: '/about',
+  whatWeDo: '/what-we-do',
   schools: '/schools',
   dts: '/schools/dts',
   dbs: '/schools/dbs',
@@ -53,6 +54,7 @@ export const NAV: [string, [string, string, string][]][] = [
   ]],
   ['About', [
     ['about', 'About Us', 'Who we are and how we started'],
+    ['whatWeDo', 'What We Do', 'Our ministries: serve, educate, develop, train'],
     ['values', 'Values', 'What we believe and how we work'],
     ['news', 'Newsletters', 'News from the campus, a few times a year'],
     ['contact', 'Contact', 'Get in touch with the base'],
